@@ -295,7 +295,14 @@ EOF
         --values /tmp/nvsentinel-demo-values.yaml \
         --wait \
         --timeout 10m
-    
+
+    # This label can be used by demo commands (e.g. kubectl logs -l app=platform-connectors).
+    kubectl patch daemonset platform-connectors \
+        -n "$NAMESPACE" \
+        --type=json \
+        -p='[{"op":"add","path":"/spec/template/metadata/labels/app","value":"platform-connectors"}]' \
+        > /dev/null
+
     success "NVSentinel installed"
 }
 
